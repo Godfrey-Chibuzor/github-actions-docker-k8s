@@ -1,0 +1,38 @@
+name: Flask CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Check Python version
+        run: python3 --version
+
+      - name: Install dependencies
+        run: pip3 install -r requirements.txt
+
+      - name: Build Docker image
+        run: docker build -t flask-app:latest .
+
+      - name: Load Docker image into Minikube
+        run: minikube image load flask-app:latest
+
+      - name: Deploy to Kubernetes
+        run: kubectl apply -f kubernetes/deployment.yaml
+
+      - name: Apply Kubernetes Service
+        run: kubectl apply -f kubernetes/service.yaml
+
+      - name: Check Kubernetes pods
+        run: kubectl get pods
+
+      - name: Check Kubernetes service
+        run: kubectl get service flask-app-service

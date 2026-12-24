@@ -28,6 +28,12 @@ jobs:
       - name: Apply Kubernetes Service
         run: kubectl apply -f kubernetes/service.yaml
 
+      - name: Restart Flask deployment
+        run: kubectl rollout restart deployment flask-app-deployment
+
+      - name: Check rollout
+        run: kubectl rollout status deployment flask-app-deployment
+
       - name: Check Kubernetes pods
         run: kubectl get pods
 

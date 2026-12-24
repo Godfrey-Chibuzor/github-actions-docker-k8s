@@ -16,9 +16,6 @@ jobs:
       - name: Check Python version
         run: python3 --version
 
-      - name: Install dependencies
-        run: pip3 install -r requirements.txt
-
       - name: Build Docker image
         run: docker build -t flask-app:latest .
 
